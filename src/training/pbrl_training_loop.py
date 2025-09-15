@@ -232,12 +232,25 @@ class PbRLTrainingLoop:
         return trajectories
     
     def collect_preferences(self, trajectories):
-        """Collect synthetic preferences from trajectories."""
-        trajectory_pairs, preferences = self.preference_collector.collect_preferences(
+        """Collect synthetic preferences from trajectories with threshold filtering."""
+        result = self.preference_collector.collect_preferences(
             trajectories, 
             num_preferences=self.num_preferences_per_iter
         )
-        return trajectory_pairs, preferences
+        
+        # Handle both old and new return formats for backward compatibility
+        if len(result) == 2:
+            # Old format: (trajectory_pairs, preferences)
+            trajectory_pairs, preferences = result
+            reward_diffs = None
+            threshold_met = None
+        elif len(result) == 4:
+            # New format: (trajectory_pairs, preferences, reward_diffs, threshold_met)
+            trajectory_pairs, preferences, reward_diffs, threshold_met = result
+        else:
+            raise ValueError(f"Unexpected return format from collect_preferences: {len(result)} items")
+        
+        return trajectory_pairs, preferences, reward_diffs, threshold_met
     
     def train_reward_model(self, trajectory_pairs, preferences):
         """Train the reward model on preference data."""
@@ -338,7 +351,10 @@ class PbRLTrainingLoop:
             self.trajectories.extend(trajectories)
             
             # 2. Collect preferences
-            trajectory_pairs, preferences = self.collect_preferences(trajectories)
+            result = self.collect_preferences(trajectories)
+            trajectory_pairs, preferences = result[0], result[1]
+            reward_diffs = result[2] if len(result) > 2 else None
+            threshold_met = result[3] if len(result) > 3 else None
             self.trajectory_pairs.extend(trajectory_pairs)
             self.preferences.extend(preferences)
             
@@ -363,6 +379,15 @@ class PbRLTrainingLoop:
                     'component_weights': self.reward_model.get_component_weights()
                 }
                 
+                # Add threshold statistics if available
+                if reward_diffs is not None and threshold_met is not None:
+                    iteration_results.update({
+                        'avg_reward_diff': np.mean(reward_diffs),
+                        'threshold_compliance': np.mean(threshold_met),
+                        'min_reward_diff': np.min(reward_diffs),
+                        'max_reward_diff': np.max(reward_diffs)
+                    })
+                
                 self.training_history.append(iteration_results)
                 
                 print(f"Iteration {iteration}:")
@@ -370,6 +395,12 @@ class PbRLTrainingLoop:
                 print(f"  Success Rate: {eval_results['success_rate']:.3f}")
                 print(f"  Danger Rate: {eval_results['danger_rate']:.3f}")
                 print(f"  Component Weights: {self.reward_model.get_component_weights()}")
+                
+                # Print threshold statistics if available
+                if reward_diffs is not None and threshold_met is not None:
+                    print(f"  Avg Reward Diff: {np.mean(reward_diffs):.4f}")
+                    print(f"  Threshold Compliance: {np.mean(threshold_met):.2%}")
+                    print(f"  Reward Diff Range: [{np.min(reward_diffs):.4f}, {np.max(reward_diffs):.4f}]")
             
             # 6. Save models periodically
             if iteration % 100 == 0:

@@ -1,52 +1,110 @@
 # Preference-based Reinforcement Learning (PbRL) on FetchPush
 
-This project implements a complete Preference-based Reinforcement Learning (PbRL) system for the FetchPush-v3 robotics environment. The system learns from human preferences between trajectory pairs to improve robot behavior.
+This project implements a complete Preference-based Reinforcement Learning (PbRL) system for the FetchPush robotics environment. The system learns from synthetic preferences between trajectory pairs to improve robot behavior with danger zone avoidance.
 
-## Overview
+## 🚀 Quick Start
 
-Preference-based Reinforcement Learning is a technique that allows robots to learn from human feedback in the form of preferences between different behaviors, rather than requiring explicit reward functions or demonstrations.
-
-### Key Components
-
-1. **PbRL Agent** (`pbrl_agent.py`): The main learning agent that collects trajectories and learns from preferences
-2. **Preference Learning** (`preference_learning.py`): Neural network that learns to predict human preferences
-3. **Experiment Runner** (`pbrl_experiment.py`): Complete experiment setup with training loops and evaluation
-4. **Demo Scripts** (`demo_pbrl.py`): Interactive demonstrations of the system
-
-## Installation
-
-1. Install the required dependencies:
 ```bash
-pip install -r requirements.txt
+# 1. Setup (automated)
+cd config && bash install.sh
+
+# 2. Quick training demo
+python main.py train --quick
+
+# 3. Visual demonstration
+python main.py demo
+
+# 4. Before/after comparison
+python main.py before-after
 ```
 
-2. Make sure you have MuJoCo installed (required for gymnasium-robotics):
+## 📁 Project Structure
+
+The project is organized into logical folders for better maintainability:
+
+```
+gym_push/
+├── main.py                    # 🎯 Main entry point
+├── src/                       # 📦 Source code
+│   ├── core/                  # 🧠 Core components
+│   └── training/              # 🏋️ Training logic
+├── demos/                     # 🎬 Demonstrations
+├── tests/                     # 🧪 Test suites
+├── docs/                      # 📚 Documentation
+├── config/                    # ⚙️ Configuration
+└── pbrl_results/              # 📊 Results & outputs
+```
+
+See [`docs/PROJECT_STRUCTURE.md`](docs/PROJECT_STRUCTURE.md) for detailed structure.
+
+## 🎯 Key Features
+
+### Core Components
+- **Danger Zone Wrapper**: Adds safety constraints to FetchPush environment
+- **Aggregated Reward Model**: Neural network learning goal + danger + interaction rewards
+- **Synthetic Preference Collector**: Generates preferences with mathematical formulas
+
+### Advanced Preference System
+- **Reward Thresholds**: Ensures meaningful trajectory comparisons
+- **Multiple Formulas**: Bradley-Terry, Thurstone, Plackett-Luce models
+- **Statistical Tracking**: Monitors preference quality and threshold compliance
+
+### Training & Evaluation
+- **Persistent Training**: Resume training across sessions
+- **Visual Demonstrations**: See robot arm learning in action
+- **Before/After Comparisons**: Quantify learning progress
+- **Comprehensive Logging**: Track all training metrics
+
+## 🛠️ Installation
+
+### Automated Setup (Recommended)
 ```bash
-# On macOS
+cd config && bash install.sh
+```
+
+### Manual Setup
+```bash
+# 1. Install dependencies
+pip install -r config/requirements.txt
+
+# 2. Install MuJoCo (for robotics environments)
+# macOS:
 brew install mujoco
 
-# On Ubuntu
+# Ubuntu:
 sudo apt-get install libgl1-mesa-glx libglew-dev libosmesa6-dev
 ```
 
-## Quick Start
+## 📖 Usage Examples
 
-### Basic Demo
-Run the interactive demo to see PbRL in action:
+### Training
 ```bash
-python demo_pbrl.py
+# Quick training (10 iterations)
+python main.py train --quick
+
+# Full training (100 iterations)
+python main.py train
+
+# Resume training from checkpoint
+python main.py train --resume --iterations 200
 ```
 
-### Full Experiment
-Run a complete PbRL experiment:
+### Demonstrations
 ```bash
-python pbrl_experiment.py
+# Visual robot arm demo
+python main.py demo
+
+# Before/after training comparison
+python main.py before-after
+
+# Check training progress
+python main.py status
 ```
 
-### Original Environment
-Test the original FetchPush environment:
+### Testing
 ```bash
-python main.py
+# Run comprehensive tests
+python main.py test
 ```
 
 ## File Structure

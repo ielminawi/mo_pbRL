@@ -1,0 +1,62 @@
+[
+  {
+    "iteration": 0,
+    "reward_loss": 7.284853059053421,
+    "success_rate": 0.0,
+    "danger_rate": 0.0,
+    "average_steps": 50.0,
+    "component_weights": {
+      "goal_weight": 0.9832804799079895,
+      "danger_weight": 0.9721310138702393,
+      "interaction_weight": 0.5318173766136169
+    }
+  },
+  {
+    "iteration": 10,
+    "reward_loss": 7.1450356364250185,
+    "success_rate": 0.0,
+    "danger_rate": 0.0,
+    "average_steps": 50.0,
+    "component_weights": {
+      "goal_weight": 0.9344837069511414,
+      "danger_weight": 0.9314402341842651,
+      "interaction_weight": 0.5568185448646545
+    }
+  },
+  {
+    "iteration": 20,
+    "reward_loss": 5.242778873443603,
+    "success_rate": 0.0,
+    "danger_rate": 0.0,
+    "average_steps": 50.0,
+    "component_weights": {
+      "goal_weight": 0.9025909900665283,
+      "danger_weight": 0.9667060971260071,
+      "interaction_weight": 0.5567110776901245
+    }
+  },
+  {
+    "iteration": 30,
+    "reward_loss": 3.367935562133789,
+    "success_rate": 0.0,
+    "danger_rate": 0.0,
+    "average_steps": 50.0,
+    "component_weights": {
+      "goal_weight": 0.8633440732955933,
+      "danger_weight": 0.9616101384162903,
+      "interaction_weight": 0.5864202976226807
+    }
+  },
+  {
+    "iteration": 40,
+    "reward_loss": 4.35450439453125,
+    "success_rate": 0.0,
+    "danger_rate": 0.0,
+    "average_steps": 50.0,
+    "component_weights": {
+      "goal_weight": 0.879030168056488,
+      "danger_weight": 1.002130389213562,
+      "interaction_weight": 0.6008133888244629
+    }
+  }
+]
